@@ -30,6 +30,10 @@ function createServer({ monitor, mode = config.mode, indexPath = path.join(__dir
       res.writeHead(200, { ...common, 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache', 'Content-Length': html.length });
       return res.end(req.method === 'HEAD' ? undefined : html);
     }
+    if (pathname === '/google5258ff19bb73702f.html') {
+  res.writeHead(200, { ...common, 'Content-Type': 'text/html; charset=utf-8' });
+  return res.end('google-site-verification: google5258ff19bb73702f.html');
+}
     json(res, 404, { error: 'not found' });
   });
   return { server, monitor: mon };
